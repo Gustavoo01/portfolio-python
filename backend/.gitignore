@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Environment variables (NUNCA commitar)
+.env
+
+# Database
+instance/portfolio.db
+instance/uploads/
+
+# IDE
+.vscode/
+.idea/
+*.swp
