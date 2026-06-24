@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink-50 text-ink-900 antialiased;
+    @apply font-sans;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  body.dark {
+    @apply bg-ink-950 text-ink-100;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .container-narrow {
+    @apply max-w-3xl mx-auto px-6;
+  }
+
+  .container-wide {
+    @apply max-w-5xl mx-auto px-6;
+  }
+
+  .link-underline {
+    @apply relative inline-block transition-colors;
+    @apply hover:text-accent;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute left-0 -bottom-0.5 h-px bg-current;
+    @apply w-0 transition-all duration-300;
+  }
+
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+
+  .tag {
+    @apply inline-block px-2.5 py-0.5 text-xs font-mono;
+    @apply bg-ink-100 dark:bg-ink-800;
+    @apply text-ink-600 dark:text-ink-400;
+    @apply rounded-sm border border-ink-200 dark:border-ink-700;
+  }
+
+  .card {
+    @apply border border-ink-200 dark:border-ink-800;
+    @apply bg-white dark:bg-ink-900;
+    @apply p-6 transition-all duration-200;
+  }
+
+  .card-hover {
+    @apply hover:border-ink-400 dark:hover:border-ink-600;
+    @apply hover:-translate-y-0.5;
+  }
+}
+
+/* Article content styles */
+.prose-article {
+  @apply text-ink-800 dark:text-ink-200;
+  @apply leading-relaxed;
+}
+
+.prose-article h1 {
+  @apply text-3xl font-serif font-semibold mt-12 mb-4;
+}
+
+.prose-article h2 {
+  @apply text-2xl font-serif font-semibold mt-10 mb-3;
+}
+
+.prose-article h3 {
+  @apply text-xl font-serif font-semibold mt-8 mb-2;
+}
+
+.prose-article p {
+  @apply mb-4;
+}
+
+.prose-article a {
+  @apply text-accent underline decoration-1 underline-offset-2;
+  @apply hover:text-accent-deep;
+}
+
+.prose-article ul {
+  @apply list-disc list-inside mb-4 space-y-1;
+}
+
+.prose-article ol {
+  @apply list-decimal list-inside mb-4 space-y-1;
+}
+
+.prose-article code {
+  @apply font-mono text-sm bg-ink-100 dark:bg-ink-800 px-1.5 py-0.5 rounded;
+}
+
+.prose-article pre {
+  @apply bg-ink-100 dark:bg-ink-900 p-4 rounded-md overflow-x-auto;
+  @apply border border-ink-200 dark:border-ink-800;
+  @apply my-6 text-sm font-mono;
+}
+
+.prose-article pre code {
+  @apply bg-transparent p-0;
+}
+
+.prose-article blockquote {
+  @apply border-l-2 border-accent pl-4 italic my-6;
+  @apply text-ink-700 dark:text-ink-300;
+}
